@@ -1,0 +1,222 @@
+<!DOCTYPE HTML >
+<html lang="zh">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="apple-itunes-app" content="app-id=686273579">
+
+    <title>登入頁</title>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+
+    <link href="https://ssoam.ntust.edu.tw/nidp/css/ntust/style.css" rel="stylesheet" type="text/css" >
+
+    <!--link href="/nidp/css/ux_access.css" rel="stylesheet" type="text/css" media="screen" / -->
+    <script type="text/javascript" src="https://ssoam.ntust.edu.tw/nidp/javascript/jquery.min.js"></script>
+
+
+    <script>
+    $(document).ready(function(){
+
+        // 中文版公告 → 英文版公告
+        $("#btn-announce-en").click(function () {
+            document.getElementById("home-announce-tw").style.display = "none";
+            document.getElementById("home-announce-en").style.display = "block";
+        });
+
+        // 英文版公告 → 中文版公告
+        $("#btn-announce-tw").click(function () {
+            document.getElementById("home-announce-en").style.display = "none";
+            document.getElementById("home-announce-tw").style.display = "block";
+        });
+
+        // 登入按鈕事件
+        $("#loginButton2").click(function(e) {
+            e.preventDefault(); // 阻止原本表單提交
+            alert("帳密錯誤");   // 顯示錯誤提示
+            window.location.href = "https://ssoam.ntust.edu.tw/nidp/app/login"; // 按確定後轉址
+        });
+
+    });
+    </script>
+    
+</head>
+<body>
+<H1><font color="white">正式機ssoam52</font></H1>
+
+<div class="wrapper">
+    <header class="header">
+        <div class="brand">
+            <img class="logo" src="https://ssoam.ntust.edu.tw/nidp/images/ntust/intust.png" alt="臺灣科技大學校務資訊登入口">
+        </div>
+        <div class="blank" style="width:50%">
+			<div id="home-announce-tw" class="messagebox">
+				 <p><a style="color: rgb(250, 45, 45);" href="https://www.cc.ntust.edu.tw/var/file/50/1050/img/2910/change_password_20220620.pdf"> ※ 預防帳號遭盜用，請定期修改密碼！</a></p>
+                    <p style="font-size:20px">為配合教育部資安稽核計畫及行政院國家資通安全會報之政府組態基準(GCB)要求，請本校教職員工及學生<strong>自公告日(2020/10/14)起依循下列規範</strong>：</p>
+                    <ul>
+                        <li  style="font-size:20px">密碼不得少於8碼密碼，不得與上次密碼相同密碼，至少必須包含英文大寫字母、小寫字母、數字、特殊符號(不含 _底線)；</li>
+                        <li  style="font-size:20px">密碼不能包含與使用者帳戶名稱三個或以上的相同字元</li>
+                        <li  style="font-size:20px">密碼不能與前三次相同</li>
+                        <li  style="font-size:20px;color:red">密碼有效期間為180天，180天後需再修改密碼才可使用校內各系統(系統會自動要求修改密碼)。</li>
+                        <li  style="font-size:20px">密碼錯誤5次，帳號會被鎖15分鐘，15分鐘後自動解鎖</li>
+                    </ul>
+                    <p style="font-size:20px">
+                        <strong>自2020/11/2起，使用各資訊系統時，將檢核您是否已於公告日後修改密碼並符合上述規範，未修改及不符合者，均須先修改密碼才能繼續使用各系統。</strong>
+                    </p>
+                    <button id="btn-announce-en">English Version</button>
+			</div>	
+			<div id="home-announce-en" class="messagebox">
+				  <p><a style="font-weight: 700; color: rgb(250, 45, 45);" href="https://www.cc.ntust.edu.tw/var/file/50/1050/img/2910/change_password_20220620.pdf"> ※To protect your account , change your password periodically.</a></p>
+                    <p>
+                        In order to comply with the information security audit plan and the Government Configuration
+                        Benchmark (GCB) requirements, please change your password according to the following
+                        regulations:
+                    </p>
+                    <ol>
+                        <li>The new password must contains at least eight characters long and it's significantly different from previous passwords. The password also needs to contain uppercase letters, lowercase letters, number, and symbols. (Not include '<' and '_')</li>
+                        <li>
+                           Password cannot contain three or more characters that match user account name.
+                        </li>
+                        <li>
+                            The password cannot be the same as the previous three times.
+                        </li>
+                        <li>
+                            The password is valid for 180 days, so you need to change the password again after 180 days.
+                        </li>
+                        <li>
+                            If the password is fault more over 5 times, the account will be lock 15 mins.
+                        </li>
+                    </ol>
+                    <p>
+                        Please change your password as soon as possible. <strong>
+                            From November 2nd, 2020, information
+                            systems would check whether your password has been changed and then verify to access the
+                            system.
+                        </strong>
+                        We apologize for any inconvenience.
+                    </p>
+                    <button id="btn-announce-tw" class="btn btn-sm btn-default">中文版公告</a>
+			</div>			
+        </div>
+    </header>
+    
+<form id="IDPLogin" name="IDPLogin" enctype="application/x-www-form-urlencoded" method="POST" action="https://ssoam.ntust.edu.tw/nidp/app/login?sid=0&sid=0" AUTOCOMPLETE="off">
+    <input type="hidden" name="option" value="credential">
+    
+    
+ 
+    <div class="boxes">
+        <div class="loginbox">
+            <div class="login">
+
+<span style="color: #87CEFA; white-space: nowrap;">
+  ※若發生登入異常時請清除瀏覽器Cookie <a href="https://bulletin.ntust.edu.tw/p/404-1045-138056,r1391.php?Lang=zh-tw" target="_blank" style="color: #87CEFA; text-decoration: underline;">參考連結</a>
+</span>
+<p></p>
+                <p>帳號 User ID</p>
+                <label>
+                    <input type="text" class="inputbox" id="Ecom_User_ID" name="Ecom_User_ID" tabindex="1" placeholder="請輸入帳號">                          
+                    <span class="input-eng-translation left-5word">Please enter your number</span>
+                </label>
+            </div>
+            <div class="login">
+                <p>密碼 Password</p>
+                <label>                       
+                    <input type="password" class="inputbox" id="Ecom_Password" name="Ecom_Password" tabindex="2" placeholder="請輸入密碼">
+                    <span class="input-eng-translation left-5word">Please enter your password</span>
+                </label>
+            </div>     
+                
+            
+            <button name="loginButton2" id="loginButton2" tabindex="3">登入login</button>
+
+            <div id="GlobalMessage">
+            </div>
+            <table border=0 style="margin-top: 1em" width="100%" cellspacing="0" cellpadding="0">
+                
+                
+                
+            </table>
+
+        </div>   
+        
+        <div class="buttonbox">
+            <div class="buttongroup">
+                <a class="button" href="https://www.ntust.edu.tw/" style="text-decoration: none">
+                    <img class="buttonimage" src="https://ssoam.ntust.edu.tw/nidp/images/ntust/ntust.png">
+                    <p class="color-C0C072">
+                        臺科大首頁
+                        <span>NTUST Home Page</span>
+                    </p>
+                </a>
+                <a>
+                    <img class="buttonimage-blank">
+                </a>
+            </div>
+            <div class="buttongroup">
+                <a class="button" href="https://i.ntust.edu.tw/AccountManagement/ForgetPassword" style="text-decoration: none">
+                    <img class="buttonimage" src="https://ssoam.ntust.edu.tw/nidp/images/ntust/forgot-password.png">
+                    <p>
+                        忘記密碼
+                        <span>Forgot Password</span>
+                    </p>
+                </a>
+                <a class="button" href="https://i.ntust.edu.tw/AccountManagement/ChangePassword" style="text-decoration: none">
+                    <img class="buttonimage" src="https://ssoam.ntust.edu.tw/nidp/images/ntust/change-password.png">
+                    <p>
+                        變更密碼
+                        <span>Change Password</span>
+                    </p>
+                </a>
+            </div>
+            <div class="buttongroup">
+                <a class="button" href="https://i.ntust.edu.tw/AccountManagement/QueryAccountId" style="text-decoration: none">
+                    <img class="buttonimage" src="https://ssoam.ntust.edu.tw/nidp/images/ntust/forgot-account.png">
+                    <p>
+                        忘記帳號
+                        <span>Forgot Account</span>
+                    </p>
+                </a>
+                <!--
+				<a class="button" href="https://www.ntust.edu.tw/" style="text-decoration: none">
+                    <img class="buttonimage" src="/nidp/images/ntust/forgot-account_password.png">
+                    <p>
+                        忘記帳號與密碼
+                        <span>Forgot Account & Password</span>
+                    </p>
+                </a>
+				-->
+            </div>                
+        </div>
+
+    </div>
+
+ 
+</form>
+
+</div>
+
+<footer class="footer">
+    <div class="footer-info">
+        <img src="https://ssoam.ntust.edu.tw/nidp/images/ntust/taiwan-tech.png">
+        <p>160335 臺北市大安區基隆路四段43號</p>
+        <p>No.43, Keelung Rd., Sec.4, Da'an Dist., Taipei City 106335, Taiwan (R.O.C.)</p>
+        <p>Copyright ©2021 臺灣科技大學 National Taiwan University of Science And Technology</p>
+    </div>
+</footer>
+<div class="footer-sm">
+    <div class="footer-info-sm">
+        <img src="https://ssoam.ntust.edu.tw/nidp/images/ntust/taiwan-tech.png">
+        <p>Copyright ©2021 臺灣科技大學</p>
+    </div>
+</div>
+
+<script type="text/javascript" src="/nidp/javascript/ntust/loginPage.js"></script>
+
+
+
+
+
+
+
+</body>
+</html>
+
